@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML Form - Wikipedia Style</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0 auto;
+      padding: 20px;
+      max-width: 900px;
+      background-color: #ffffff;
+      color: #202122;
+    }
+    h1, h2, h3 {
+      border-bottom: 1px solid #a2a9b1;
+      color: #000;
+    }
+    pre, code {
+      background: #f8f9fa;
+      padding: 3px 6px;
+      border: 1px solid #c8ccd1;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+    a {
+      color: #0645ad;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    ul {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>HTML form</h1>
+<p><strong>From Wikipedia, the free encyclopedia</strong></p>
+
+<p>A webform, web form or HTML form on a web page allows a user to enter data that is sent to a server for processing. Forms can resemble paper or database forms because web users fill out the forms using checkboxes, radio buttons, or text fields. For example, forms can be used to enter shipping or credit card data to order a product, or can be used to retrieve search results from a search engine.</p>
+
+<h2>Description</h2>
+<p>Forms are enclosed in the HTML <code>&lt;form&gt;</code> element. This HTML element specifies the communication endpoint the data entered into the form should be submitted to, and the method of submitting the data, GET or POST.</p>
+
+<h2>Elements</h2>
+<ul>
+  <li><code>&lt;button&gt;</code> — a button for submission, resetting or JavaScript function</li>
+  <li><code>&lt;input&gt;</code> — for user input; varies by the <code>type</code> attribute</li>
+  <li><code>&lt;textarea&gt;</code> — allows multiple rows of text</li>
+  <li><code>&lt;select&gt;</code> — drop-down list for selection</li>
+</ul>
+
+<h3>Input Types</h3>
+<ul>
+  <li><code>text</code>, <code>email</code>, <code>number</code>, <code>password</code>, <code>tel</code></li>
+  <li><code>radio</code>, <code>file</code>, <code>reset</code>, <code>submit</code></li>
+</ul>
+
+<h2>Sample Form</h2>
+<pre>
+&lt;form action="form_handler.php" method="get"&gt;
+  &lt;label&gt;Name: &lt;input name="first_name" /&gt;&lt;/label&gt;
+  &lt;button type="submit"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+</pre>
+
+<h2>PHP Form Handler</h2>
+<pre>
+&lt;?php
+$firstName = filter_input(INPUT_GET, "first_name", FILTER_SANITIZE_STRING);
+?&gt;
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;p&gt;&lt;?php echo "Hello, {$firstName}!"; ?&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h2>Use with Programming Languages</h2>
+<p>Forms are used with both client-side and server-side languages. Client-side JavaScript handles validation, while server-side languages like PHP, Perl, and Python process data securely.</p>
+
+<h2>Submission</h2>
+<p>Form data is sent using HTTP GET or POST. MIME types include <code>application/x-www-form-urlencoded</code> and <code>multipart/form-data</code>.</p>
+
+<h2>Security Note</h2>
+<p>Always sanitize user input using <code>filter_input()</code> or <code>htmlspecialchars()</code> to avoid XSS or injection attacks.</p>
+
+<h2>Reference</h2>
+<p>Adapted from <a href="https://en.wikipedia.org/wiki/HTML_form" target="_blank">Wikipedia - HTML form</a>.</p>
+
+</body>
+</html>
